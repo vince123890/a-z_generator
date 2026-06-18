@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Product A-Z Generator
 
-## Getting Started
+Aplikasi web untuk mengubah ide produk menjadi strategi marketing lengkap
+(positioning, copywriting, landing page, pricing, SEO, dan ide promosi)
+menggunakan AI (Gemini).
 
-First, run the development server:
+## Cara Setup (tanpa coding)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 1. Buat project Supabase (gratis)
+
+1. Daftar/login di [supabase.com](https://supabase.com) dan buat project baru.
+2. Di dashboard project, buka **Project Settings > API**. Catat:
+   - `Project URL`
+   - `anon public` key
+3. Buka **SQL Editor**, buat query baru, paste isi file
+   [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql), lalu jalankan (Run).
+   Ini akan membuat tabel `products` beserta aturan keamanannya.
+
+### 2. Buat API key Gemini (gratis)
+
+1. Buka [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey).
+2. Login dengan akun Google, klik **Create API Key**, lalu copy key tersebut.
+
+### 3. Isi environment variables
+
+1. Copy file `.env.local.example` menjadi `.env.local`.
+2. Isi tiga nilainya dengan data dari langkah 1 dan 2:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+GEMINI_API_KEY=...
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 4. Jalankan secara lokal (opsional, untuk coba dulu)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Buka [http://localhost:3000](http://localhost:3000), daftar akun, dan coba buat produk pertama.
 
-## Learn More
+### 5. Deploy ke Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Push project ini ke repository GitHub.
+2. Di [vercel.com](https://vercel.com), klik **Add New > Project**, pilih repo ini.
+3. Saat konfigurasi, tambahkan **Environment Variables** yang sama seperti di `.env.local`
+   (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `GEMINI_API_KEY`).
+4. Klik **Deploy**. Setelah selesai, aplikasi bisa diakses lewat URL yang diberikan Vercel.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Cara Pakai
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Daftar/login.
+2. Klik **+ Produk Baru**.
+3. Pilih apakah sudah punya ide produk atau belum:
+   - **Sudah punya ide**: tulis ide produkmu, lalu klik **Generate Strategi A-Z**.
+   - **Belum punya ide**: ceritakan minat/niche-mu, AI akan mengusulkan 5 ide produk untuk dipilih.
+4. Hasil strategi (positioning, copywriting, landing page, pricing, SEO, promosi) akan tampil
+   dan otomatis tersimpan di dashboard. Bisa di-copy sebagai Markdown lewat tombol di pojok atas.
